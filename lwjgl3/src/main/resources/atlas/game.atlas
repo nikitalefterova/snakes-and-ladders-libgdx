@@ -1,0 +1,41 @@
+
+game.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+blue pawn
+  rotate: false
+  xy: 186, 20
+  size: 173, 244
+  orig: 173, 244
+  offset: 0, 0
+  index: -1
+board
+  rotate: false
+  xy: 2, 266
+  size: 612, 612
+  orig: 612, 612
+  offset: 0, 0
+  index: -1
+green pawn
+  rotate: false
+  xy: 2, 2
+  size: 182, 262
+  orig: 182, 262
+  offset: 0, 0
+  index: -1
+red pawn
+  rotate: false
+  xy: 616, 366
+  size: 163, 239
+  orig: 163, 239
+  offset: 0, 0
+  index: -1
+yellow pawn
+  rotate: false
+  xy: 616, 607
+  size: 167, 271
+  orig: 167, 271
+  offset: 0, 0
+  index: -1
