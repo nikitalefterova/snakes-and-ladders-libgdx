@@ -10,12 +10,11 @@ public class TexturePackerRunner {
         settings.paddingX = 2;
         settings.paddingY = 2;
 
-        // Pack all images from 'images' folder into atlas
         TexturePacker.process(
             settings,
-            "lwjgl3/src/main/resources/images",    // Input folder with your images
-            "lwjgl3/src/main/resources/atlas",     // Output folder for atlas
-            "game"                                  // Atlas name (will create game.atlas and game.png)
+            "lwjgl3/src/main/resources/images",    // Input folder
+            "lwjgl3/src/main/resources/atlas",     // Output folder za atlas
+            "game"                                  // ime atlasa
         );
 
         System.out.println("Texture atlas created successfully!");

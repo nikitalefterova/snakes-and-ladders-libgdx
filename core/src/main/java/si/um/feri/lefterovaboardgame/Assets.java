@@ -10,12 +10,11 @@ import com.badlogic.gdx.utils.Disposable;
 public class Assets implements Disposable {
     private final AssetManager assetManager = new AssetManager();
 
-    // Cached references
     private TextureAtlas gameAtlas;
     private BitmapFont gameFont;
 
     public void loadAssets() {
-        // Queue all assets for loading
+        //svi assets za loading
         assetManager.load(AssetDescriptors.GAME_ATLAS);
         assetManager.load(AssetDescriptors.GAME_FONT);
         assetManager.load(AssetDescriptors.BACKGROUND_MUSIC);
@@ -25,10 +24,10 @@ public class Assets implements Disposable {
         assetManager.load(AssetDescriptors.SNAKE_SOUND);
         assetManager.load(AssetDescriptors.LADDER_SOUND);
 
-        // Block until all assets are loaded
+        // Blokiraj dok svi assetc ne se loadirav
         assetManager.finishLoading();
 
-        // Cache frequently used assets
+        // Cache na tija assets sto cesto gi koristimo
         gameAtlas = assetManager.get(AssetDescriptors.GAME_ATLAS);
         gameFont = assetManager.get(AssetDescriptors.GAME_FONT);
     }

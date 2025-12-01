@@ -22,7 +22,7 @@ public class LefterovaBoardGame extends ApplicationAdapter {
         assets.loadAssets();
         batch = new SpriteBatch();
 
-        // Test: print loaded regions
+        // print loadirani regioni
         TextureAtlas atlas = assets.getGameAtlas();
         Gdx.app.log("Assets", "Atlas has " + atlas.getRegions().size + " regions");
 
@@ -37,7 +37,7 @@ public class LefterovaBoardGame extends ApplicationAdapter {
         Gdx.gl.glClearColor(0.15f, 0.15f, 0.2f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        // Your game rendering here
+
     }
 
     @Override
