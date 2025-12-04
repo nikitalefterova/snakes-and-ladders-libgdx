@@ -1,10 +1,12 @@
 package si.um.feri.lefterovaboardgame;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Disposable;
 
 public class Assets implements Disposable {
@@ -12,24 +14,83 @@ public class Assets implements Disposable {
 
     private TextureAtlas gameAtlas;
     private BitmapFont gameFont;
+    private boolean assetsLoaded = false;
 
     public void loadAssets() {
-        //svi assets za loading
-        assetManager.load(AssetDescriptors.GAME_ATLAS);
-        assetManager.load(AssetDescriptors.GAME_FONT);
-        assetManager.load(AssetDescriptors.BACKGROUND_MUSIC);
-        assetManager.load(AssetDescriptors.DICE_ROLL_SOUND);
-        assetManager.load(AssetDescriptors.MOVE_SOUND);
-        assetManager.load(AssetDescriptors.WIN_SOUND);
-        assetManager.load(AssetDescriptors.SNAKE_SOUND);
-        assetManager.load(AssetDescriptors.LADDER_SOUND);
+        try {
+            // Load essential assets (these MUST exist)
+            assetManager.load(AssetPaths.GAME_ATLAS, TextureAtlas.class);
+            assetManager.load(AssetPaths.GAME_FONT, BitmapFont.class);
 
-        // Blokiraj dok svi assetc ne se loadirav
-        assetManager.finishLoading();
+            // Block until essential assets are loaded
+            assetManager.finishLoading();
 
-        // Cache na tija assets sto cesto gi koristimo
-        gameAtlas = assetManager.get(AssetDescriptors.GAME_ATLAS);
-        gameFont = assetManager.get(AssetDescriptors.GAME_FONT);
+            // Cache essential assets
+            gameAtlas = assetManager.get(AssetPaths.GAME_ATLAS, TextureAtlas.class);
+            gameFont = assetManager.get(AssetPaths.GAME_FONT, BitmapFont.class);
+
+            Gdx.app.log("Assets", "Essential assets loaded successfully");
+            Gdx.app.log("Assets", "Atlas regions: " + gameAtlas.getRegions().size);
+
+            // Try to load optional assets (skin and audio)
+            loadOptionalAssets();
+
+            assetsLoaded = true;
+
+        } catch (Exception e) {
+            Gdx.app.error("Assets", "Error loading essential assets: " + e.getMessage());
+            // Try to continue without some assets
+            assetsLoaded = true;
+        }
+    }
+
+    private void loadOptionalAssets() {
+        try {
+            // Try to load skin
+            try {
+                assetManager.load(AssetPaths.UI_SKIN, Skin.class);
+                Gdx.app.log("Assets", "Loading skin: " + AssetPaths.UI_SKIN);
+            } catch (Exception e) {
+                Gdx.app.error("Assets", "Could not load skin: " + e.getMessage());
+            }
+
+            // Try to load background music
+            try {
+                if (Gdx.files.internal(AssetPaths.BACKGROUND_MUSIC).exists()) {
+                    assetManager.load(AssetPaths.BACKGROUND_MUSIC, Music.class);
+                    Gdx.app.log("Assets", "Loading music: " + AssetPaths.BACKGROUND_MUSIC);
+                } else {
+                    Gdx.app.error("Assets", "Music file not found: " + AssetPaths.BACKGROUND_MUSIC);
+                }
+            } catch (Exception e) {
+                Gdx.app.error("Assets", "Error loading music: " + e.getMessage());
+            }
+
+            // Try to load sounds
+            String[] soundPaths = {
+                AssetPaths.DICE_ROLL_SOUND,
+                AssetPaths.MOVE_SOUND,
+                AssetPaths.WIN_SOUND,
+                AssetPaths.SNAKE_SOUND,
+                AssetPaths.LADDER_SOUND
+            };
+
+            for (String path : soundPaths) {
+                try {
+                    if (Gdx.files.internal(path).exists()) {
+                        assetManager.load(path, Sound.class);
+                        Gdx.app.log("Assets", "Loading sound: " + path);
+                    } else {
+                        Gdx.app.error("Assets", "Sound file not found: " + path);
+                    }
+                } catch (Exception e) {
+                    Gdx.app.error("Assets", "Error loading sound " + path + ": " + e.getMessage());
+                }
+            }
+
+        } catch (Exception e) {
+            Gdx.app.error("Assets", "Error loading optional assets: " + e.getMessage());
+        }
     }
 
     public TextureAtlas getGameAtlas() {
@@ -41,27 +102,60 @@ public class Assets implements Disposable {
     }
 
     public Music getBackgroundMusic() {
-        return assetManager.get(AssetDescriptors.BACKGROUND_MUSIC);
+        try {
+            if (assetManager.isLoaded(AssetPaths.BACKGROUND_MUSIC, Music.class)) {
+                return assetManager.get(AssetPaths.BACKGROUND_MUSIC, Music.class);
+            }
+        } catch (Exception e) {
+            Gdx.app.error("Assets", "Background music not available: " + e.getMessage());
+        }
+        return null;
     }
 
     public Sound getDiceRollSound() {
-        return assetManager.get(AssetDescriptors.DICE_ROLL_SOUND);
+        return getSound(AssetPaths.DICE_ROLL_SOUND);
     }
 
     public Sound getMoveSound() {
-        return assetManager.get(AssetDescriptors.MOVE_SOUND);
+        return getSound(AssetPaths.MOVE_SOUND);
     }
 
     public Sound getWinSound() {
-        return assetManager.get(AssetDescriptors.WIN_SOUND);
+        return getSound(AssetPaths.WIN_SOUND);
     }
 
     public Sound getSnakeSound() {
-        return assetManager.get(AssetDescriptors.SNAKE_SOUND);
+        return getSound(AssetPaths.SNAKE_SOUND);
     }
 
     public Sound getLadderSound() {
-        return assetManager.get(AssetDescriptors.LADDER_SOUND);
+        return getSound(AssetPaths.LADDER_SOUND);
+    }
+
+    private Sound getSound(String path) {
+        try {
+            if (assetManager.isLoaded(path, Sound.class)) {
+                return assetManager.get(path, Sound.class);
+            }
+        } catch (Exception e) {
+            Gdx.app.error("Assets", "Sound not available: " + path + " - " + e.getMessage());
+        }
+        return null;
+    }
+
+    public Skin getSkin() {
+        try {
+            if (assetManager.isLoaded(AssetPaths.UI_SKIN, Skin.class)) {
+                return assetManager.get(AssetPaths.UI_SKIN, Skin.class);
+            }
+        } catch (Exception e) {
+            Gdx.app.error("Assets", "Skin not available: " + e.getMessage());
+        }
+        return null;
+    }
+
+    public boolean areAssetsLoaded() {
+        return assetsLoaded;
     }
 
     public float getLoadingProgress() {

@@ -2,4 +2,7 @@
 <resources>
     <color name="ic_background_color">#F5A623FF</color>
     <color name="background">#FFFFFFFF</color>
+    <color name="SILVER">#C0C0C0</color>
+    <color name="GOLD">#FFFFFFFF</color>
+
 </resources>

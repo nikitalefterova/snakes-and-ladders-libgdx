@@ -1,0 +1,13 @@
+
+game.png
+size: 512, 128
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+libgdx
+  rotate: false
+  xy: 2, 2
+  size: 378, 63
+  orig: 378, 63
+  offset: 0, 0
+  index: -1

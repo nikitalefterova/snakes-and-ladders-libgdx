@@ -12,8 +12,8 @@ public class TexturePackerRunner {
 
         TexturePacker.process(
             settings,
-            "lwjgl3/src/main/resources/images",    // Input folder
-            "lwjgl3/src/main/resources/atlas",     // Output folder za atlas
+            "assets/images",    // Input folder
+            "assets/atlas",     // Output folder za atlas
             "game"                                  // ime atlasa
         );
 
