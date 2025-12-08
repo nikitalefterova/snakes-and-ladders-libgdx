@@ -6,7 +6,7 @@ filter: Nearest, Nearest
 repeat: none
 blue
   rotate: false
-  xy: 224, 260
+  xy: 164, 62
   size: 45, 100
   orig: 45, 100
   offset: 0, 0
@@ -18,9 +18,51 @@ board
   orig: 1024, 1024
   offset: 0, 0
   index: -1
+dice1
+  rotate: false
+  xy: 224, 275
+  size: 85, 85
+  orig: 85, 85
+  offset: 0, 0
+  index: -1
+dice2
+  rotate: false
+  xy: 1028, 1397
+  size: 85, 85
+  orig: 85, 85
+  offset: 0, 0
+  index: -1
+dice3
+  rotate: false
+  xy: 1180, 1601
+  size: 85, 85
+  orig: 85, 85
+  offset: 0, 0
+  index: -1
+dice4
+  rotate: false
+  xy: 1380, 1742
+  size: 85, 85
+  orig: 85, 85
+  offset: 0, 0
+  index: -1
+dice5
+  rotate: false
+  xy: 1532, 1922
+  size: 85, 85
+  orig: 85, 85
+  offset: 0, 0
+  index: -1
+dice6
+  rotate: false
+  xy: 224, 188
+  size: 85, 85
+  orig: 85, 85
+  offset: 0, 0
+  index: -1
 green
   rotate: false
-  xy: 1028, 1382
+  xy: 311, 260
   size: 45, 100
   orig: 45, 100
   offset: 0, 0
@@ -48,7 +90,7 @@ ladders2
   index: -1
 red
   rotate: false
-  xy: 1180, 1586
+  xy: 1028, 1295
   size: 45, 100
   orig: 45, 100
   offset: 0, 0
@@ -76,7 +118,7 @@ snake3
   index: -1
 yellow
   rotate: false
-  xy: 1380, 1727
+  xy: 1180, 1499
   size: 45, 100
   orig: 45, 100
   offset: 0, 0
