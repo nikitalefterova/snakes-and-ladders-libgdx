@@ -6,36 +6,91 @@ filter: Nearest, Nearest
 repeat: none
 blue
   rotate: false
-  xy: 2, 104
+  xy: 224, 260
   size: 45, 100
   orig: 45, 100
   offset: 0, 0
   index: -1
 board
   rotate: false
-  xy: 2, 206
+  xy: 2, 983
   size: 1024, 1024
   orig: 1024, 1024
   offset: 0, 0
   index: -1
 green
   rotate: false
-  xy: 1028, 1130
+  xy: 1028, 1382
   size: 45, 100
   orig: 45, 100
+  offset: 0, 0
+  index: -1
+intro
+  rotate: false
+  xy: 2, 362
+  size: 1024, 619
+  orig: 1024, 619
+  offset: 0, 0
+  index: -1
+ladders1
+  rotate: false
+  xy: 2, 164
+  size: 220, 196
+  orig: 220, 196
+  offset: 0, 0
+  index: -1
+ladders2
+  rotate: false
+  xy: 1028, 1688
+  size: 350, 319
+  orig: 350, 319
   offset: 0, 0
   index: -1
 red
   rotate: false
-  xy: 2, 2
+  xy: 1180, 1586
   size: 45, 100
   orig: 45, 100
   offset: 0, 0
   index: -1
+snake1
+  rotate: false
+  xy: 1028, 1484
+  size: 150, 202
+  orig: 150, 202
+  offset: 0, 0
+  index: -1
+snake2
+  rotate: false
+  xy: 1380, 1829
+  size: 150, 178
+  orig: 150, 178
+  offset: 0, 0
+  index: -1
+snake3
+  rotate: false
+  xy: 2, 2
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
 yellow
   rotate: false
-  xy: 49, 104
+  xy: 1380, 1727
   size: 45, 100
   orig: 45, 100
+  offset: 0, 0
+  index: -1
+
+game2.png
+size: 2048, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+fireworks
+  rotate: false
+  xy: 2, 2
+  size: 1024, 574
+  orig: 1024, 574
   offset: 0, 0
   index: -1

@@ -15,10 +15,6 @@ import si.um.feri.lefterovaboardgame.Assets;
 import si.um.feri.lefterovaboardgame.LefterovaBoardGame;
 import si.um.feri.lefterovaboardgame.RegionNames;
 
-/**
- * Simple placeholder GameScreen — shows the board and 4 pawn icons and a Back button.
- * Replace with the full gameplay implementation later.
- */
 public class GameScreen extends ScreenAdapter {
 
     private final LefterovaBoardGame game;
@@ -37,7 +33,22 @@ public class GameScreen extends ScreenAdapter {
         stage = new Stage(new FitViewport(800, 480), game.getBatch());
         Gdx.input.setInputProcessor(stage);
 
-        skin = new Skin(Gdx.files.internal("skin/skin-composer-ui.json"));
+        Skin skin = assets.getSkin();
+        if (skin == null) {
+            try {
+                skin = new Skin(Gdx.files.internal("skin/skin-composer-ui.json"));
+            } catch (Exception e) {
+                skin = new Skin();
+
+                Label.LabelStyle labelStyle = new Label.LabelStyle();
+                labelStyle.font = assets.getGameFont();
+                skin.add("default", labelStyle);
+
+                TextButton.TextButtonStyle buttonStyle = new TextButton.TextButtonStyle();
+                buttonStyle.font = assets.getGameFont();
+                skin.add("default", buttonStyle);
+            }
+        }
 
         Table root = new Table();
         root.setFillParent(true);
@@ -48,11 +59,10 @@ public class GameScreen extends ScreenAdapter {
         root.top().padTop(10);
         root.add(title).colspan(3).padBottom(20).row();
 
-        // Board image (from your atlas)
+        // Board image od atlas
         if (assets.getGameAtlas().findRegion(RegionNames.BOARD) != null) {
             Image board = new Image(assets.getGameAtlas().findRegion(RegionNames.BOARD));
-            // scale board to reasonable on HUD (you can adjust)
-            float boardWidth = 480f;
+                        float boardWidth = 480f;
             float scale = boardWidth / board.getWidth();
             board.setSize(board.getWidth() * scale, board.getHeight() * scale);
             root.add(board).colspan(3).center().padBottom(20).row();
@@ -60,7 +70,7 @@ public class GameScreen extends ScreenAdapter {
             root.add(new Label("Board image missing in atlas", skin)).colspan(3).row();
         }
 
-        // Pawns row (use region names PLAYER_1..4)
+
         Table pawns = new Table();
         if (assets.getGameAtlas().findRegion(RegionNames.PLAYER_1) != null) {
             pawns.add(new Image(assets.getGameAtlas().findRegion(RegionNames.PLAYER_1))).pad(10);
@@ -102,6 +112,7 @@ public class GameScreen extends ScreenAdapter {
     @Override
     public void dispose() {
         stage.dispose();
-        if (skin != null) skin.dispose();
-    }
+        if (skin != null && skin != assets.getSkin()) {
+            skin.dispose();
+        }    }
 }

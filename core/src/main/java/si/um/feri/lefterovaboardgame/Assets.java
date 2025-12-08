@@ -18,11 +18,10 @@ public class Assets implements Disposable {
 
     public void loadAssets() {
         try {
-            // Load essential assets (these MUST exist)
+
             assetManager.load(AssetPaths.GAME_ATLAS, TextureAtlas.class);
             assetManager.load(AssetPaths.GAME_FONT, BitmapFont.class);
 
-            // Block until essential assets are loaded
             assetManager.finishLoading();
 
             // Cache essential assets
@@ -32,21 +31,18 @@ public class Assets implements Disposable {
             Gdx.app.log("Assets", "Essential assets loaded successfully");
             Gdx.app.log("Assets", "Atlas regions: " + gameAtlas.getRegions().size);
 
-            // Try to load optional assets (skin and audio)
             loadOptionalAssets();
 
             assetsLoaded = true;
 
         } catch (Exception e) {
             Gdx.app.error("Assets", "Error loading essential assets: " + e.getMessage());
-            // Try to continue without some assets
             assetsLoaded = true;
         }
     }
 
     private void loadOptionalAssets() {
         try {
-            // Try to load skin
             try {
                 assetManager.load(AssetPaths.UI_SKIN, Skin.class);
                 Gdx.app.log("Assets", "Loading skin: " + AssetPaths.UI_SKIN);
@@ -54,7 +50,6 @@ public class Assets implements Disposable {
                 Gdx.app.error("Assets", "Could not load skin: " + e.getMessage());
             }
 
-            // Try to load background music
             try {
                 if (Gdx.files.internal(AssetPaths.BACKGROUND_MUSIC).exists()) {
                     assetManager.load(AssetPaths.BACKGROUND_MUSIC, Music.class);
@@ -66,7 +61,6 @@ public class Assets implements Disposable {
                 Gdx.app.error("Assets", "Error loading music: " + e.getMessage());
             }
 
-            // Try to load sounds
             String[] soundPaths = {
                 AssetPaths.DICE_ROLL_SOUND,
                 AssetPaths.MOVE_SOUND,
@@ -152,6 +146,21 @@ public class Assets implements Disposable {
             Gdx.app.error("Assets", "Skin not available: " + e.getMessage());
         }
         return null;
+    }
+
+    public boolean updateLoading() {
+        if (assetsLoaded) {
+            return true;
+        }
+
+        if (assetManager.update()) {
+            gameAtlas = assetManager.get(AssetPaths.GAME_ATLAS, TextureAtlas.class);
+            gameFont = assetManager.get(AssetPaths.GAME_FONT, BitmapFont.class);
+            assetsLoaded = true;
+            Gdx.app.log("Assets", "All assets loaded successfully");
+            return true;
+        }
+        return false;
     }
 
     public boolean areAssetsLoaded() {

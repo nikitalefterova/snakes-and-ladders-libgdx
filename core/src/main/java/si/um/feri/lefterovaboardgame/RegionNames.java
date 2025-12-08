@@ -14,7 +14,19 @@ public class RegionNames {
     public static final String PLAYER_3 = "player_3";
     public static final String PLAYER_4 = "player_4";
 
+    public static final String RED = "red";
+    public static final String BLUE = "blue";
+    public static final String GREEN = "green";
+    public static final String YELLOW = "yellow";
+
+    // Game elements
     public static final String SNAKE = "snake";
-    public static final String LADDER = "ladder";
+    public static final String SNAKE1 = "snake1";
+    public static final String SNAKE2 = "snake2";
+    public static final String SNAKE3 = "snake3";
+
+    public static final String LADDERS1 = "ladders1";
+    public static final String LADDERS2 = "ladders2";
+
     public static final String BACKGROUND = "background";
 }

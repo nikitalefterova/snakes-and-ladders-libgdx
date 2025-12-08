@@ -44,11 +44,9 @@ public class LefterovaBoardGame extends Game {
 
     @Override
     public void render() {
-        // Clear the screen
         Gdx.gl.glClearColor(0.15f, 0.15f, 0.2f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        // Let the current screen render itself
         super.render();
     }
 
