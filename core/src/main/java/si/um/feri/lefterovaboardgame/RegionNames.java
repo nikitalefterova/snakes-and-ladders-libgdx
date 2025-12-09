@@ -2,12 +2,12 @@ package si.um.feri.lefterovaboardgame;
 public class RegionNames {
     public static final String BOARD = "board";
     public static final String DICE = "dice";
-    public static final String DICE_1 = "dice_1";
-    public static final String DICE_2 = "dice_2";
-    public static final String DICE_3 = "dice_3";
-    public static final String DICE_4 = "dice_4";
-    public static final String DICE_5 = "dice_5";
-    public static final String DICE_6 = "dice_6";
+    public static final String DICE_1 = "dice1";
+    public static final String DICE_2 = "dice2";
+    public static final String DICE_3 = "dice3";
+    public static final String DICE_4 = "dice4";
+    public static final String DICE_5 = "dice5";
+    public static final String DICE_6 = "dice6";
 
     public static final String PLAYER_1 = "player_1";
     public static final String PLAYER_2 = "player_2";

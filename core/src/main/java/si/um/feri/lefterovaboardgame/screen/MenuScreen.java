@@ -54,10 +54,11 @@ public class MenuScreen extends ScreenAdapter {
         TextButton leaderboardBtn = new TextButton("LEADERBOARD", skin);
         TextButton quitBtn = new TextButton("QUIT", skin);
 
+
         playBtn.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, com.badlogic.gdx.scenes.scene2d.Actor actor) {
-                game.setScreen(new GameScreen(game, assets));
+                game.setScreen(new PlayerSelectionScreen(game, assets));
             }
         });
 
