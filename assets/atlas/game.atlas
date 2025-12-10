@@ -6,133 +6,153 @@ filter: Nearest, Nearest
 repeat: none
 blue
   rotate: false
-  xy: 164, 62
+  xy: 524, 1916
   size: 45, 100
   orig: 45, 100
   offset: 0, 0
   index: -1
-board
-  rotate: false
-  xy: 2, 983
-  size: 1024, 1024
-  orig: 1024, 1024
-  offset: 0, 0
-  index: -1
 dice1
   rotate: false
-  xy: 224, 275
+  xy: 2, 1931
   size: 85, 85
   orig: 85, 85
   offset: 0, 0
   index: -1
 dice2
   rotate: false
-  xy: 1028, 1397
+  xy: 89, 1931
   size: 85, 85
   orig: 85, 85
   offset: 0, 0
   index: -1
 dice3
   rotate: false
-  xy: 1180, 1601
+  xy: 176, 1931
   size: 85, 85
   orig: 85, 85
   offset: 0, 0
   index: -1
 dice4
   rotate: false
-  xy: 1380, 1742
+  xy: 263, 1931
   size: 85, 85
   orig: 85, 85
   offset: 0, 0
   index: -1
 dice5
   rotate: false
-  xy: 1532, 1922
+  xy: 350, 1931
   size: 85, 85
   orig: 85, 85
   offset: 0, 0
   index: -1
 dice6
   rotate: false
-  xy: 224, 188
+  xy: 437, 1931
   size: 85, 85
   orig: 85, 85
   offset: 0, 0
   index: -1
+fireworks
+  rotate: false
+  xy: 2, 1244
+  size: 1024, 574
+  orig: 1024, 574
+  offset: 0, 0
+  index: -1
 green
   rotate: false
-  xy: 311, 260
+  xy: 571, 1916
   size: 45, 100
   orig: 45, 100
   offset: 0, 0
   index: -1
 intro
   rotate: false
-  xy: 2, 362
+  xy: 2, 623
+  size: 1024, 619
+  orig: 1024, 619
+  offset: 0, 0
+  index: -1
+intro_dark
+  rotate: false
+  xy: 2, 2
   size: 1024, 619
   orig: 1024, 619
   offset: 0, 0
   index: -1
 ladders1
   rotate: false
-  xy: 2, 164
+  xy: 1026, 1820
   size: 220, 196
   orig: 220, 196
   offset: 0, 0
   index: -1
 ladders2
   rotate: false
-  xy: 1028, 1688
+  xy: 1400, 1697
   size: 350, 319
   orig: 350, 319
   offset: 0, 0
   index: -1
 red
   rotate: false
-  xy: 1028, 1295
+  xy: 618, 1916
   size: 45, 100
   orig: 45, 100
   offset: 0, 0
   index: -1
 snake1
   rotate: false
-  xy: 1028, 1484
+  xy: 1248, 1814
   size: 150, 202
   orig: 150, 202
   offset: 0, 0
   index: -1
 snake2
   rotate: false
-  xy: 1380, 1829
+  xy: 874, 1838
   size: 150, 178
   orig: 150, 178
   offset: 0, 0
   index: -1
 snake3
   rotate: false
-  xy: 2, 2
+  xy: 712, 1856
   size: 160, 160
   orig: 160, 160
   offset: 0, 0
   index: -1
 yellow
   rotate: false
-  xy: 1180, 1499
+  xy: 665, 1916
   size: 45, 100
   orig: 45, 100
   offset: 0, 0
   index: -1
 
 game2.png
-size: 2048, 1024
+size: 2048, 2048
 format: RGBA8888
 filter: Nearest, Nearest
 repeat: none
-fireworks
+board
   rotate: false
   xy: 2, 2
-  size: 1024, 574
-  orig: 1024, 574
+  size: 1024, 1024
+  orig: 1024, 1024
+  offset: 0, 0
+  index: -1
+
+game3.png
+size: 2048, 2048
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+board_dark
+  rotate: false
+  xy: 2, 2
+  size: 1024, 1024
+  orig: 1024, 1024
   offset: 0, 0
   index: -1

@@ -2,6 +2,7 @@ package si.um.feri.lefterovaboardgame.screen;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -9,25 +10,28 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 
 import si.um.feri.lefterovaboardgame.Assets;
 import si.um.feri.lefterovaboardgame.LefterovaBoardGame;
+import si.um.feri.lefterovaboardgame.ThemeManager;
 
 public class MenuScreen extends ScreenAdapter {
 
     private final LefterovaBoardGame game;
     private final Assets assets;
+    private final ThemeManager themeManager;
 
     private Stage stage;
     private Skin skin;
     private Texture introBackground;
+    private Image bgImage;
 
     public MenuScreen(LefterovaBoardGame game, Assets assets) {
         this.game = game;
         this.assets = assets;
+        this.themeManager = ThemeManager.getInstance();
     }
 
     @Override
@@ -35,14 +39,9 @@ public class MenuScreen extends ScreenAdapter {
         stage = new Stage(new StretchViewport(800, 480), game.getBatch());
         Gdx.input.setInputProcessor(stage);
 
-        try {
-            introBackground = new Texture(Gdx.files.internal("images/intro.jpg"));
-            Image bg = new Image(introBackground);
-            bg.setFillParent(true);
-            stage.addActor(bg);
-        } catch (Exception e) {
-            Gdx.app.error("MenuScreen", "Could not load intro.jpg");
-        }
+        themeManager.loadTheme();
+
+        loadBackgroundImage();
 
         skin = new Skin(Gdx.files.internal("skin/skin-composer-ui.json"));
 
@@ -51,14 +50,34 @@ public class MenuScreen extends ScreenAdapter {
         stage.addActor(table);
 
         TextButton playBtn = new TextButton("PLAY", skin);
+        TextButton settingsBtn = new TextButton("SETTINGS", skin);
         TextButton leaderboardBtn = new TextButton("LEADERBOARD", skin);
         TextButton quitBtn = new TextButton("QUIT", skin);
 
+        //theme boe za buttons
+        if (themeManager.getCurrentTheme().equals("Dark")) {
+            playBtn.setColor(themeManager.getButtonColor());
+            settingsBtn.setColor(themeManager.getButtonColor());
+            leaderboardBtn.setColor(themeManager.getButtonColor());
+            quitBtn.setColor(themeManager.getAccentColor());
+        } else {
+            playBtn.setColor(Color.GRAY);
+            settingsBtn.setColor(Color.GRAY);
+            leaderboardBtn.setColor(Color.GRAY);
+            quitBtn.setColor(Color.LIGHT_GRAY);
+        }
 
         playBtn.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, com.badlogic.gdx.scenes.scene2d.Actor actor) {
                 game.setScreen(new PlayerSelectionScreen(game, assets));
+            }
+        });
+
+        settingsBtn.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, com.badlogic.gdx.scenes.scene2d.Actor actor) {
+                game.setScreen(new SettingsScreen(game, assets));
             }
         });
 
@@ -76,16 +95,54 @@ public class MenuScreen extends ScreenAdapter {
             }
         });
 
-        table.defaults().pad(20).width(200).height(60);
-
+        table.defaults().pad(15).width(200).height(50);
         table.add(playBtn).row();
+        table.add(settingsBtn).row();
         table.add(leaderboardBtn).row();
         table.add(quitBtn);
     }
 
+    private void loadBackgroundImage() {
+        //izbrishi prethodnu pozadinu ako postoi
+        if (introBackground != null) {
+            introBackground.dispose();
+            introBackground = null;
+        }
+
+        if (bgImage != null) {
+            bgImage.remove();
+            bgImage = null;
+        }
+
+        String bgImageName = "images/intro.jpg"; // Default
+
+        try {
+            if (themeManager.getCurrentTheme().equals("Dark")) {
+                if (Gdx.files.internal("images/intro_dark.jpg").exists()) {
+                    bgImageName = "images/intro_dark.jpg";
+                }
+            }
+
+            introBackground = new Texture(Gdx.files.internal(bgImageName));
+            bgImage = new Image(introBackground);
+            bgImage.setFillParent(true);
+
+            bgImage.setColor(Color.WHITE);
+
+            stage.addActor(bgImage);
+        } catch (Exception e) {
+            Gdx.app.error("MenuScreen", "Could not load background image: " + bgImageName);
+        }
+    }
+
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1);
+        if (themeManager.getCurrentTheme().equals("Dark")) {
+            ScreenUtils.clear(0.05f, 0.05f, 0.1f, 1);
+        } else {
+            ScreenUtils.clear(0.85f, 0.85f, 0.9f, 1);
+        }
+
         stage.act(delta);
         stage.draw();
     }

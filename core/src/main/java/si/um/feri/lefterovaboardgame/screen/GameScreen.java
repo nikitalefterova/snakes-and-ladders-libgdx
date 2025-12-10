@@ -14,10 +14,14 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.Preferences;
+import com.badlogic.gdx.utils.viewport.StretchViewport;
 
 import si.um.feri.lefterovaboardgame.Assets;
 import si.um.feri.lefterovaboardgame.LefterovaBoardGame;
 import si.um.feri.lefterovaboardgame.RegionNames;
+import si.um.feri.lefterovaboardgame.ThemeManager;
+
 
 import java.util.HashMap;
 import java.util.Map;
@@ -66,6 +70,34 @@ public class GameScreen extends ScreenAdapter {
     private int[] ladderBottoms = {4, 8, 28, 39, 44, 52, 64, 69, 71, 84};
     private int[] ladderTops = {26, 51, 46, 60, 80, 68, 85, 93, 92, 98};
 
+
+    private float gameSpeedMultiplier = 1.0f; // 1.0 = normal, 2.0 = slow, 0.5 = fast
+    private String currentTheme = "Light";
+    private Preferences preferences;
+    private int frameCount = 0;
+
+    private void loadSettings() {
+        currentTheme = preferences.getString("theme", "Light");
+        String gameSpeed = preferences.getString("game_speed", "Normal");
+
+        switch (gameSpeed) {
+            case "Slow":
+                gameSpeedMultiplier = 2.0f; // 2x posporo
+                break;
+            case "Fast":
+                gameSpeedMultiplier = 0.5f; // 2x pobrzo
+                break;
+            default: // Normal
+                gameSpeedMultiplier = 1.0f;
+        }
+
+        Gdx.app.log("GameScreen", "Loaded settings - Theme: " + currentTheme + ", Speed: " + gameSpeed + " (multiplier: " + gameSpeedMultiplier + ")");
+    }
+
+    private void applyTheme() {
+        Gdx.app.log("GameScreen", "Applying theme: " + currentTheme);
+    }
+
     public GameScreen(LefterovaBoardGame game, Assets assets) {
         this(game, assets, "Player", 0);
     }
@@ -75,6 +107,9 @@ public class GameScreen extends ScreenAdapter {
         this.assets = assets;
         this.playerName = playerName;
         this.selectedPawnIndex = selectedPawnIndex;
+
+       preferences = Gdx.app.getPreferences("lefterova_board_game_settings");
+        loadSettings();
 
         switch (selectedPawnIndex) {
             case 0: selectedPawnRegion = RegionNames.RED; break;
@@ -87,7 +122,7 @@ public class GameScreen extends ScreenAdapter {
 
     @Override
     public void show() {
-        stage = new Stage(new FitViewport(800, 480), game.getBatch());
+        stage = new Stage(new StretchViewport(800, 480), game.getBatch());
         Gdx.input.setInputProcessor(stage);
 
         try {
@@ -97,6 +132,28 @@ public class GameScreen extends ScreenAdapter {
             stage.addActor(bg);
         } catch (Exception e) {
             Gdx.app.error("GameScreen", "Could not load intro.jpg");
+        }
+
+        try {
+            ThemeManager themeManager = ThemeManager.getInstance();
+            String bgImageName = themeManager.getCurrentTheme().equals("Dark") ?
+                "images/intro_dark.jpg" : "images/intro.jpg";
+
+            introBackground = new Texture(Gdx.files.internal(bgImageName));
+            Image bg = new Image(introBackground);
+            bg.setFillParent(true);
+
+            /*
+            // tint u zavisnost od theme
+            if (themeManager.getCurrentTheme().equals("Dark")) {
+                bg.setColor(0.8f, 0.8f, 0.9f, 0.9f); //osvetli ga dark theme malko
+            } else {
+                bg.setColor(1, 1, 1, 0.8f); //dodaj transparency za light theme
+            }*/
+
+            stage.addActor(bg);
+        } catch (Exception e) {
+            Gdx.app.error("ScreenName", "Could not load background image");
         }
 
         // dobi ili kreiraj skin
@@ -333,10 +390,13 @@ public class GameScreen extends ScreenAdapter {
             assets.getDiceRollSound().play();
         }
 
+        float delayDuration = 0.1f * gameSpeedMultiplier;
+        Gdx.app.log("GameScreen", "Dice rolling with speed multiplier: " + gameSpeedMultiplier + ", delay: " + delayDuration);
+
         diceImage.addAction(Actions.sequence(
             Actions.repeat(8, Actions.sequence(
                 Actions.run(() -> showDiceFace(random.nextInt(6) + 1)),
-                Actions.delay(0.1f)
+                Actions.delay(delayDuration)
             )),
             Actions.run(() -> {
                 diceResult = random.nextInt(6) + 1;
@@ -467,9 +527,67 @@ public class GameScreen extends ScreenAdapter {
         return -1;
     }
 
+
+    private void applyThemeToUI() {
+        ThemeManager themeManager = ThemeManager.getInstance();
+
+        if (playerInfoLabel != null) {
+            playerInfoLabel.setColor(themeManager.getCurrentTheme().equals("Dark") ?
+                Color.YELLOW : new Color(0.8f, 0.6f, 0f, 1f));
+        }
+
+        if (positionLabel != null) {
+            positionLabel.setColor(themeManager.getCurrentTheme().equals("Dark") ?
+                Color.CYAN : new Color(0f, 0.5f, 0.7f, 1f));
+        }
+
+        if (instructionsLabel != null) {
+            instructionsLabel.setColor(themeManager.getCurrentTheme().equals("Dark") ?
+                Color.LIGHT_GRAY : new Color(0.7f, 0.5f, 0f, 1f));
+        }
+
+        //apdejtira boe na buttons
+        if (rollButton != null) {
+            rollButton.setColor(themeManager.getCurrentTheme().equals("Dark") ?
+                new Color(0.2f, 0.6f, 0.2f, 1) : Color.GREEN);
+        }
+
+        if (backButton != null) {
+            backButton.setColor(themeManager.getCurrentTheme().equals("Dark") ?
+                new Color(0.6f, 0.2f, 0.2f, 1) : Color.RED);
+        }
+
+        //apdejtira ga background image tint
+        if (introBackground != null && stage != null) {
+            for (com.badlogic.gdx.scenes.scene2d.Actor actor : stage.getActors()) {
+                if (actor instanceof Image) {
+                    Image img = (Image) actor;
+                    //proveri dali toj e background image
+                    if (img.getDrawable() != null && img.getDrawable().toString().contains("intro.jpg")) {
+                        if (themeManager.getCurrentTheme().equals("Dark")) {
+                            img.setColor(0.4f, 0.4f, 0.5f, 0.8f); // Dark tint
+                        } else {
+                            img.setColor(1, 1, 1, 0.8f); // Normal tint
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(0.1f, 0.12f, 0.14f, 1);
+        ThemeManager themeManager = ThemeManager.getInstance();
+        themeManager.loadTheme(); //reload na sliku u slucaj da se smenila theme
+
+        // namesti gu theme background
+        ScreenUtils.clear(themeManager.getBackgroundColor());
+
+        if (frameCount % 60 == 0) { //svaka sekunda
+            applyThemeToUI();
+        }
+        frameCount++;
+
         stage.act(delta);
         stage.draw();
     }

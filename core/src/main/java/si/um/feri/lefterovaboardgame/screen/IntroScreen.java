@@ -1,6 +1,7 @@
 package si.um.feri.lefterovaboardgame.screen;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -19,6 +20,7 @@ import com.badlogic.gdx.utils.viewport.StretchViewport;
 import si.um.feri.lefterovaboardgame.Assets;
 import si.um.feri.lefterovaboardgame.LefterovaBoardGame;
 import si.um.feri.lefterovaboardgame.RegionNames;
+import si.um.feri.lefterovaboardgame.ThemeManager;
 
 public class IntroScreen extends ScreenAdapter {
 
@@ -50,6 +52,26 @@ public class IntroScreen extends ScreenAdapter {
             stage.addActor(bg);
         }
 
+        try {
+            ThemeManager themeManager = ThemeManager.getInstance();
+            String bgImageName = themeManager.getCurrentTheme().equals("Dark") ?
+                "images/intro_dark.jpg" : "images/intro.jpg";
+
+            introBackground = new Texture(Gdx.files.internal(bgImageName));
+            Image bg = new Image(introBackground);
+            bg.setFillParent(true);
+
+            //dodadi tint zavismo od theme
+            if (themeManager.getCurrentTheme().equals("Dark")) {
+                bg.setColor(0.8f, 0.8f, 0.9f, 0.9f);
+            } else {
+                bg.setColor(1, 1, 1, 0.8f);
+            }
+
+            stage.addActor(bg);
+        } catch (Exception e) {
+            Gdx.app.error("ScreenName", "Could not load background image");
+        }
 
         Label.LabelStyle titleStyle = new Label.LabelStyle();
         titleStyle.font = assets.getGameFont();
@@ -60,7 +82,7 @@ public class IntroScreen extends ScreenAdapter {
         title.setAlignment(Align.center);
         title.setPosition(400, 380, Align.center);
 
-        // Title animation: fade in + scale up
+        // Title animation
         title.getColor().a = 0;
         title.addAction(Actions.sequence(
             Actions.parallel(
@@ -245,7 +267,18 @@ public class IntroScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1);
+        //ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1);
+        // theme background color
+        Preferences prefs = Gdx.app.getPreferences("lefterova_board_game_settings");
+        String theme = prefs.getString("theme", "Light");
+
+        if (theme.equals("Dark")) {
+            // Dark mode - dark background
+            ScreenUtils.clear(0.05f, 0.05f, 0.1f, 1);
+        } else {
+            // Light mode - light background
+            ScreenUtils.clear(0.85f, 0.85f, 0.9f, 1);
+        }
         stage.act(delta);
         stage.draw();
     }

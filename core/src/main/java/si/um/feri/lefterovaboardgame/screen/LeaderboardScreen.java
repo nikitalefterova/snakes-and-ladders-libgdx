@@ -1,6 +1,7 @@
 package si.um.feri.lefterovaboardgame.screen;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -13,6 +14,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 
 import si.um.feri.lefterovaboardgame.Assets;
 import si.um.feri.lefterovaboardgame.LefterovaBoardGame;
+import si.um.feri.lefterovaboardgame.ThemeManager;
 
 public class LeaderboardScreen extends ScreenAdapter {
 
@@ -39,6 +41,28 @@ public class LeaderboardScreen extends ScreenAdapter {
             stage.addActor(bg);
         } catch (Exception e) {
             Gdx.app.error("LeaderboardScreen", "Could not load intro.jpg");
+        }
+
+        //za prikazuvanje na dark theme
+        try {
+            ThemeManager themeManager = ThemeManager.getInstance();
+            String bgImageName = themeManager.getCurrentTheme().equals("Dark") ?
+                "images/intro_dark.jpg" : "images/intro.jpg";
+
+            introBackground = new Texture(Gdx.files.internal(bgImageName));
+            Image bg = new Image(introBackground);
+            bg.setFillParent(true);
+
+            //tint vrz osnovu na theme
+            if (themeManager.getCurrentTheme().equals("Dark")) {
+                bg.setColor(0.8f, 0.8f, 0.9f, 0.9f);
+            } else {
+                bg.setColor(1, 1, 1, 0.8f);
+            }
+
+            stage.addActor(bg);
+        } catch (Exception e) {
+            Gdx.app.error("ScreenName", "Could not load background image");
         }
 
         skin = assets.getSkin();
@@ -204,6 +228,17 @@ public class LeaderboardScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
+        // nasmeti gu  theme background color
+        Preferences prefs = Gdx.app.getPreferences("lefterova_board_game_settings");
+        String theme = prefs.getString("theme", "Light");
+
+        if (theme.equals("Dark")) {
+            // Dark mode - dark background
+            ScreenUtils.clear(0.05f, 0.05f, 0.1f, 1);
+        } else {
+            // Light mode - light background
+            ScreenUtils.clear(0.85f, 0.85f, 0.9f, 1);
+        }
         stage.act(delta);
         stage.draw();
     }

@@ -1,6 +1,7 @@
 package si.um.feri.lefterovaboardgame.screen;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -12,10 +13,12 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.StretchViewport;
 
 import si.um.feri.lefterovaboardgame.Assets;
 import si.um.feri.lefterovaboardgame.LefterovaBoardGame;
 import si.um.feri.lefterovaboardgame.RegionNames;
+import si.um.feri.lefterovaboardgame.ThemeManager;
 
 public class PlayerSelectionScreen extends ScreenAdapter {
 
@@ -37,10 +40,9 @@ public class PlayerSelectionScreen extends ScreenAdapter {
 
     @Override
     public void show() {
-        stage = new Stage(new FitViewport(800, 480), game.getBatch());
+        stage = new Stage(new StretchViewport(800, 480), game.getBatch());
         Gdx.input.setInputProcessor(stage);
 
-        // Load background
         try {
             introBackground = new Texture(Gdx.files.internal("images/intro.jpg"));
             Image bg = new Image(introBackground);
@@ -50,7 +52,28 @@ public class PlayerSelectionScreen extends ScreenAdapter {
             Gdx.app.error("PlayerSelectionScreen", "Could not load intro.jpg");
         }
 
-        // Get or create skin
+        try {
+            ThemeManager themeManager = ThemeManager.getInstance();
+            String bgImageName = themeManager.getCurrentTheme().equals("Dark") ?
+                "images/intro_dark.jpg" : "images/intro.jpg";
+
+            introBackground = new Texture(Gdx.files.internal(bgImageName));
+            Image bg = new Image(introBackground);
+            bg.setFillParent(true);
+
+            //tint vrz osnovu na theme
+            if (themeManager.getCurrentTheme().equals("Dark")) {
+                bg.setColor(0.8f, 0.8f, 0.9f, 0.9f);
+            } else {
+                bg.setColor(1, 1, 1, 0.8f);
+            }
+
+            stage.addActor(bg);
+        } catch (Exception e) {
+            Gdx.app.error("ScreenName", "Could not load background image");
+        }
+
+
         skin = assets.getSkin();
         if (skin == null) {
             try {
@@ -87,7 +110,7 @@ public class PlayerSelectionScreen extends ScreenAdapter {
         title.setFontScale(1.3f);
         title.setAlignment(Align.center);
 
-        // Player name input
+
         Label nameLabel = new Label("Enter Your Name:", skin);
         nameLabel.setColor(Color.CYAN);
 
@@ -96,11 +119,11 @@ public class PlayerSelectionScreen extends ScreenAdapter {
         nameField.setAlignment(Align.center);
         nameField.setMaxLength(15);
 
-        // Pawn selection label
+
         Label pawnLabel = new Label("Choose Your Pawn:", skin);
         pawnLabel.setColor(Color.CYAN);
 
-        // Pawn selection
+
         Table pawnsTable = new Table();
         pawnsTable.defaults().size(100, 100).pad(10);
 
@@ -207,7 +230,7 @@ public class PlayerSelectionScreen extends ScreenAdapter {
     private void selectPawn(int index) {
         selectedPawn = index;
 
-        // Reset all pawns to normal size
+        // Resetiraj gi svi pawns na normalnu goleminu
         for (int i = 0; i < pawnImages.length; i++) {
             if (pawnImages[i] != null) {
                 pawnImages[i].clearActions();
@@ -228,7 +251,7 @@ public class PlayerSelectionScreen extends ScreenAdapter {
             ));
         }
 
-        // Update selected label
+        //updatiraj selektiranu labelu
         String[] pawnNames = {"Red", "Blue", "Green", "Yellow"};
         Label selectedLabel = findSelectedLabel();
         if (selectedLabel != null) {
@@ -262,13 +285,23 @@ public class PlayerSelectionScreen extends ScreenAdapter {
     }
 
     private void showError(String message) {
-        // Could implement a dialog or message display
         Gdx.app.log("PlayerSelection", "Validation error: " + message);
     }
 
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(0.1f, 0.12f, 0.14f, 1);
+        //ScreenUtils.clear(0.1f, 0.12f, 0.14f, 1);
+        // Apply theme background color
+        Preferences prefs = Gdx.app.getPreferences("lefterova_board_game_settings");
+        String theme = prefs.getString("theme", "Light");
+
+        if (theme.equals("Dark")) {
+            // Dark mode - dark background
+            ScreenUtils.clear(0.05f, 0.05f, 0.1f, 1);
+        } else {
+            // Light mode - light background
+            ScreenUtils.clear(0.85f, 0.85f, 0.9f, 1);
+        }
         stage.act(delta);
         stage.draw();
     }
