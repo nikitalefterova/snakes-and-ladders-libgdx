@@ -42,7 +42,7 @@ public class PlayerSelectionScreen extends ScreenAdapter {
     public void show() {
         stage = new Stage(new StretchViewport(800, 480), game.getBatch());
         Gdx.input.setInputProcessor(stage);
-
+/*
         try {
             introBackground = new Texture(Gdx.files.internal("images/intro.jpg"));
             Image bg = new Image(introBackground);
@@ -50,7 +50,7 @@ public class PlayerSelectionScreen extends ScreenAdapter {
             stage.addActor(bg);
         } catch (Exception e) {
             Gdx.app.error("PlayerSelectionScreen", "Could not load intro.jpg");
-        }
+        }*/
 
         try {
             ThemeManager themeManager = ThemeManager.getInstance();
@@ -112,16 +112,16 @@ public class PlayerSelectionScreen extends ScreenAdapter {
 
 
         Label nameLabel = new Label("Enter Your Name:", skin);
-        nameLabel.setColor(Color.CYAN);
+        nameLabel.setColor(Color.BLACK);
 
         nameField = new TextField("", skin);
-        nameField.setMessageText("Player Name");
+        nameField.setMessageText("Player Name"); //tekst unutra u poleto za unesuvanje
         nameField.setAlignment(Align.center);
         nameField.setMaxLength(15);
 
 
         Label pawnLabel = new Label("Choose Your Pawn:", skin);
-        pawnLabel.setColor(Color.CYAN);
+        pawnLabel.setColor(Color.GOLD);
 
 
         Table pawnsTable = new Table();
@@ -224,7 +224,7 @@ public class PlayerSelectionScreen extends ScreenAdapter {
         mainTable.add(buttonTable).colspan(2).padTop(20);
 
         // Initial pawn selection
-        selectPawn(0); // Default to red
+        selectPawn(0); // Default e red
     }
 
     private void selectPawn(int index) {

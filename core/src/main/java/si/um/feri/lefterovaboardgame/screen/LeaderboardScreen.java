@@ -10,9 +10,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.StretchViewport;
+
+import java.util.ArrayList;
 
 import si.um.feri.lefterovaboardgame.Assets;
+import si.um.feri.lefterovaboardgame.GameManager;
 import si.um.feri.lefterovaboardgame.LefterovaBoardGame;
 import si.um.feri.lefterovaboardgame.ThemeManager;
 
@@ -31,9 +34,9 @@ public class LeaderboardScreen extends ScreenAdapter {
 
     @Override
     public void show() {
-        stage = new Stage(new FitViewport(800, 480), game.getBatch());
+        stage = new Stage(new StretchViewport(800, 480), game.getBatch());
         Gdx.input.setInputProcessor(stage);
-
+/*
         try {
             introBackground = new Texture(Gdx.files.internal("images/intro.jpg"));
             Image bg = new Image(introBackground);
@@ -41,7 +44,7 @@ public class LeaderboardScreen extends ScreenAdapter {
             stage.addActor(bg);
         } catch (Exception e) {
             Gdx.app.error("LeaderboardScreen", "Could not load intro.jpg");
-        }
+        }*/
 
         //za prikazuvanje na dark theme
         try {
@@ -85,7 +88,7 @@ public class LeaderboardScreen extends ScreenAdapter {
         // Main container table - transparent overlay vrz sliku za pozadinu
         Table mainTable = new Table();
         mainTable.setFillParent(true);
-        // Add semi-transparent dark overlay to make text more readable
+        // dodavam semi-transparent dark overlay da ga napravimo tekst pocitljiv
         mainTable.setColor(1, 1, 1, 0.7f);
         stage.addActor(mainTable);
 
@@ -98,7 +101,7 @@ public class LeaderboardScreen extends ScreenAdapter {
         title.setFontScale(1.5f);
         title.setAlignment(Align.center);
 
-        //kontejner za leaderboard ss scroll
+        //kreira ga leaderboard
         Table leaderboardContainer = createLeaderboardTable();
 
         //scroll
@@ -132,7 +135,6 @@ public class LeaderboardScreen extends ScreenAdapter {
         Table table = new Table();
         table.defaults().pad(8);
 
-
         Label.LabelStyle headerStyle = new Label.LabelStyle();
         headerStyle.font = assets.getGameFont();
         headerStyle.fontColor = Color.CYAN;
@@ -154,55 +156,36 @@ public class LeaderboardScreen extends ScreenAdapter {
 
         table.add(headerTable).colspan(4).fillX().padBottom(10).row();
 
-        Object[][] data = {
-            {1, "Dragon Slayer", 1250, "15.03.2024"},
-            {2, "Snake Charmer", 980, "14.03.2024"},
-            {3, "Ladder Master", 875, "13.03.2024"},
-            {4, "Board Walker", 720, "12.03.2024"},
-            {5, "Dice Roller", 650, "11.03.2024"},
-            {6, "Pawn Mover", 580, "10.03.2024"},
-            {7, "Game Champion", 520, "09.03.2024"},
-            {8, "Victory Seeker", 480, "08.03.2024"},
-            {9, "Strategy Expert", 420, "07.03.2024"},
-            {10, "Board Newbie", 380, "06.03.2024"},
-            {11, "Quick Starter", 350, "05.03.2024"},
-            {12, "Lucky Player", 320, "04.03.2024"},
-            {13, "Board Explorer", 300, "03.03.2024"},
-            {14, "Snake Avoider", 280, "02.03.2024"},
-            {15, "Ladder Climber", 250, "01.03.2024"},
-            {16, "Game Master", 230, "28.02.2024"},
-            {17, "Board King", 210, "27.02.2024"},
-            {18, "Dice Master", 200, "26.02.2024"},
-            {19, "Snake Tamer", 190, "25.02.2024"},
-            {20, "Ladder Hero", 180, "24.02.2024"}
-        };
+        // Prevzeni gi scores od GameManager
+        GameManager gameManager = GameManager.getInstance();
+        ArrayList<GameManager.GameScore> scores = gameManager.getTopScores(20);
 
-        for (int i = 0; i < data.length; i++) {
-            Object[] row = data[i];
+        for (int i = 0; i < scores.size(); i++) {
+            GameManager.GameScore score = scores.get(i);
 
             Color rankColor;
-            if ((int)row[0] == 1) {
+            if (i == 0) {
                 rankColor = Color.GOLD;
-            } else if ((int)row[0] == 2) {
+            } else if (i == 1) {
                 rankColor = Color.LIGHT_GRAY;
-            } else if ((int)row[0] == 3) {
+            } else if (i == 2) {
                 rankColor = new Color(0.8f, 0.5f, 0.2f, 1); // Bronze
             } else {
                 rankColor = Color.WHITE;
             }
 
-            Label rankLabel = new Label(row[0].toString(), dataStyle);
+            Label rankLabel = new Label((i + 1) + ".", dataStyle);
             rankLabel.setColor(rankColor);
             rankLabel.setFontScale(0.9f);
 
-            Label nameLabel = new Label(row[1].toString(), dataStyle);
+            Label nameLabel = new Label(score.playerName, dataStyle);
             nameLabel.setFontScale(0.9f);
 
-            Label scoreLabel = new Label(row[2] + " PTS", dataStyle);
+            Label scoreLabel = new Label(score.score + " PTS", dataStyle);
             scoreLabel.setColor(Color.YELLOW);
             scoreLabel.setFontScale(0.9f);
 
-            Label dateLabel = new Label(row[3].toString(), dataStyle);
+            Label dateLabel = new Label(score.date, dataStyle);
             dateLabel.setColor(Color.LIGHT_GRAY);
             dateLabel.setFontScale(0.85f);
 
@@ -211,6 +194,20 @@ public class LeaderboardScreen extends ScreenAdapter {
             table.add(scoreLabel).width(120).center().padRight(15);
             table.add(dateLabel).width(120).right();
             table.row();
+
+            // ispishue detalji za prvi 5igraci
+            if (i < 5) { // Show details for top 5
+                Label detailsLabel = new Label(
+                    "Moves: " + score.moves +
+                        " | Snakes: " + score.snakesEncountered +
+                        " | Ladders: " + score.laddersEncountered,
+                    dataStyle
+                );
+                detailsLabel.setColor(Color.LIGHT_GRAY);
+                detailsLabel.setFontScale(0.7f);
+                table.add(detailsLabel).colspan(4).left().padTop(2).padBottom(8);
+                table.row();
+            }
         }
 
         return table;

@@ -26,7 +26,7 @@ public class IntroScreen extends ScreenAdapter {
 
     private final LefterovaBoardGame game;
     private final Assets assets;
-    private Stage stage;
+    private Stage stage; //scene2d contejner
     private Texture introBackground;
 
     public IntroScreen(LefterovaBoardGame game, Assets assets) {
@@ -38,12 +38,12 @@ public class IntroScreen extends ScreenAdapter {
     public void show() {
         stage = new Stage(new StretchViewport(800, 480), game.getBatch());
         Gdx.input.setInputProcessor(stage);
-
+/*
         try {
             introBackground = new Texture(Gdx.files.internal("images/intro.jpg"));
         } catch (Exception e) {
             Gdx.app.error("IntroScreen", "Could not load intro.jpg");
-        }
+        }*/
 
 
         if (introBackground != null) {
@@ -83,13 +83,13 @@ public class IntroScreen extends ScreenAdapter {
         title.setPosition(400, 380, Align.center);
 
         // Title animation
-        title.getColor().a = 0;
+        title.getColor().a = 0; //alfa komponenta od rgb
         title.addAction(Actions.sequence(
             Actions.parallel(
                 Actions.fadeIn(1.5f),
                 Actions.scaleTo(1.1f, 1.1f, 1.5f)
             ),
-            Actions.forever(Actions.sequence(
+            Actions.forever(Actions.sequence( //pulsira zauvek
                 Actions.scaleTo(1.15f, 1.15f, 0.8f),
                 Actions.scaleTo(1.05f, 1.05f, 0.8f)
             ))
@@ -118,7 +118,7 @@ public class IntroScreen extends ScreenAdapter {
 
         Label clickLabel = new Label("Click Anywhere", titleStyle);
         clickLabel.setFontScale(0.8f);
-        clickLabel.setColor(Color.WHITE);
+        clickLabel.setColor(Color.GREEN);
         clickLabel.setAlignment(Align.center);
         clickLabel.setPosition(400, 50, Align.center);
         clickLabel.getColor().a = 0;
@@ -279,11 +279,11 @@ public class IntroScreen extends ScreenAdapter {
             // Light mode - light background
             ScreenUtils.clear(0.85f, 0.85f, 0.9f, 1);
         }
-        stage.act(delta);
-        stage.draw();
+        stage.act(delta); //apdejtira gi svi actors na stage
+        stage.draw(); //crta gi svi actors
     }
 
-    @Override
+    @Override //kd ke se smeni golemina na prozor da se prilagodi
     public void resize(int width, int height) {
         stage.getViewport().update(width, height, true);
     }

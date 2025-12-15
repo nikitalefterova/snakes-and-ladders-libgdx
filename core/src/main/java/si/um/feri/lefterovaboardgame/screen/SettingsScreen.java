@@ -1,7 +1,6 @@
 package si.um.feri.lefterovaboardgame.screen;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -10,10 +9,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 
 import si.um.feri.lefterovaboardgame.Assets;
+import si.um.feri.lefterovaboardgame.GameManager;
 import si.um.feri.lefterovaboardgame.LefterovaBoardGame;
 import si.um.feri.lefterovaboardgame.ThemeManager;
 
@@ -26,6 +25,7 @@ public class SettingsScreen extends ScreenAdapter {
     private Texture introBackground;
     private Image bgImage;
     private ThemeManager themeManager;
+    private GameManager gameManager;
 
     // Settings UI elements
     private SelectBox<String> themeSelectBox;
@@ -33,6 +33,7 @@ public class SettingsScreen extends ScreenAdapter {
     private TextButton saveButton;
     private TextButton backButton;
 
+    // Available settings
     private String[] themes = {"Light", "Dark"};
     private String[] gameSpeeds = {"Slow", "Normal", "Fast"};
 
@@ -40,6 +41,7 @@ public class SettingsScreen extends ScreenAdapter {
         this.game = game;
         this.assets = assets;
         this.themeManager = ThemeManager.getInstance();
+        this.gameManager = GameManager.getInstance();
     }
 
     @Override
@@ -60,9 +62,9 @@ public class SettingsScreen extends ScreenAdapter {
             }
         }
 
-        Preferences prefs = Gdx.app.getPreferences("lefterova_board_game_settings");
-        String currentTheme = prefs.getString("theme", "Light");
-        String currentSpeed = prefs.getString("game_speed", "Normal");
+        // dobi gi momentalni settings od GameManager (pred toj besva u Preferences)
+        String currentTheme = gameManager.getTheme();
+        String currentSpeed = gameManager.getGameSpeed();
 
         Table mainTable = new Table();
         mainTable.setFillParent(true);
@@ -87,11 +89,14 @@ public class SettingsScreen extends ScreenAdapter {
         themeSelectBox.setItems(themes);
         themeSelectBox.setSelected(currentTheme);
 
+        Label themeDescription = new Label("Light: Light background\nDark: Dark background", skin);
+        themeDescription.setColor(themeManager.getCurrentTheme().equals("Dark") ? Color.LIGHT_GRAY : Color.DARK_GRAY);
+        themeDescription.setFontScale(0.7f);
 
         themeTable.add(themeLabel).left();
         themeTable.add(themeSelectBox).width(200).padLeft(20).row();
-        themeTable.add().colspan(2); //prazan cell
-
+        themeTable.add().colspan(2); // Empty cell
+        themeTable.add(themeDescription).colspan(2).padTop(5).left();
 
         // Game speed setting
         Table speedTable = new Table();
@@ -105,10 +110,14 @@ public class SettingsScreen extends ScreenAdapter {
         gameSpeedSelectBox.setItems(gameSpeeds);
         gameSpeedSelectBox.setSelected(currentSpeed);
 
+        Label speedDescription = new Label("Slow: Dice rolls slowly\nNormal: Regular speed\nFast: Dice rolls quickly", skin);
+        speedDescription.setColor(themeManager.getCurrentTheme().equals("Dark") ? Color.LIGHT_GRAY : Color.DARK_GRAY);
+        speedDescription.setFontScale(0.7f);
+
         speedTable.add(speedLabel).left();
         speedTable.add(gameSpeedSelectBox).width(200).padLeft(20).row();
         speedTable.add().colspan(2);
-
+        speedTable.add(speedDescription).colspan(2).padTop(5).left();
 
         // Save button
         saveButton = new TextButton("SAVE SETTINGS", skin);
@@ -116,7 +125,7 @@ public class SettingsScreen extends ScreenAdapter {
         saveButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, com.badlogic.gdx.scenes.scene2d.Actor actor) {
-                saveSettings();
+                saveSettings();  // od GameManager
                 applyThemeChanges();
                 showSaveConfirmation();
             }
@@ -132,13 +141,7 @@ public class SettingsScreen extends ScreenAdapter {
             }
         });
 
-        themeSelectBox.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, com.badlogic.gdx.scenes.scene2d.Actor actor) {
-                //updateThemePreview();
-            }
-        });
-
+        // Layout
         mainTable.top().padTop(30);
         mainTable.add(title).colspan(2).padBottom(30).row();
         mainTable.add(themeTable).colspan(2).padBottom(20).row();
@@ -152,7 +155,6 @@ public class SettingsScreen extends ScreenAdapter {
     }
 
     private void loadBackgroundImage() {
-        //izbrishi prethodnu pozadinu ako postoi
         if (introBackground != null) {
             introBackground.dispose();
             introBackground = null;
@@ -175,13 +177,7 @@ public class SettingsScreen extends ScreenAdapter {
             bgImage = new Image(introBackground);
             bgImage.setFillParent(true);
 
-            /*
-            // Apply slight tint based on theme
-            if (themeManager.getCurrentTheme().equals("Dark")) {
-                bgImage.setColor(0.9f, 0.9f, 1.0f, 0.9f); // Lighten dark background slightly
-            } else {
-                bgImage.setColor(1, 1, 1, 0.8f); // Slight transparency for light theme
-            }*/
+            bgImage.setColor(Color.WHITE);
 
             stage.getRoot().addActorAt(0, bgImage);
         } catch (Exception e) {
@@ -190,21 +186,19 @@ public class SettingsScreen extends ScreenAdapter {
     }
 
     private void saveSettings() {
-        Preferences prefs = Gdx.app.getPreferences("lefterova_board_game_settings");
-        prefs.putString("theme", themeSelectBox.getSelected());
-        prefs.putString("game_speed", gameSpeedSelectBox.getSelected());
-        prefs.flush(); // sacuva na disk
+        // sacuvamo u  GameManager (prethodno u Preferences)
+        gameManager.setTheme(themeSelectBox.getSelected());
+        gameManager.setGameSpeed(gameSpeedSelectBox.getSelected());
 
-        Gdx.app.log("Settings", "Saved: Theme=" + themeSelectBox.getSelected() +
+        Gdx.app.log("Settings", "Saved via GameManager: Theme=" + themeSelectBox.getSelected() +
             ", Speed=" + gameSpeedSelectBox.getSelected());
     }
 
     private void applyThemeChanges() {
-        // apdejtiraj ga theme manager ss sacuvanu theme
+        // Updejtiraj ga theme manager ss sacuvanu temu
         String selectedTheme = themeSelectBox.getSelected();
         themeManager.setTheme(selectedTheme);
 
-        // Reloadni gu pozadinu ss novu sacuvanu theme
         loadBackgroundImage();
 
         updateUIColors();
@@ -244,20 +238,6 @@ public class SettingsScreen extends ScreenAdapter {
             }
         }
     }
-
-   /* private void updateThemePreview() {
-        // Temporarily apply the selected theme for preview
-        String previewTheme = themeSelectBox.getSelected();
-
-        // Update background tint for preview
-        if (bgImage != null) {
-            if (previewTheme.equals("Dark")) {
-                bgImage.setColor(0.4f, 0.4f, 0.5f, 0.8f); // Dark preview tint
-            } else {
-                bgImage.setColor(1, 1, 1, 0.8f); // Light preview tint
-            }
-        }
-    } */
 
     private void showSaveConfirmation() {
         Dialog dialog = new Dialog("Settings Saved", skin, "dialog");
@@ -320,6 +300,7 @@ public class SettingsScreen extends ScreenAdapter {
                 new Color(0.6f, 0.6f, 0.8f, 0.8f));
         basicSkin.add("default", selectBoxStyle);
 
+        // Dialog style
         Window.WindowStyle windowStyle = new Window.WindowStyle();
         windowStyle.titleFont = assets.getGameFont();
         windowStyle.titleFontColor = Color.YELLOW;

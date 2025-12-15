@@ -61,9 +61,9 @@ public class MenuScreen extends ScreenAdapter {
             leaderboardBtn.setColor(themeManager.getButtonColor());
             quitBtn.setColor(themeManager.getAccentColor());
         } else {
-            playBtn.setColor(Color.GRAY);
-            settingsBtn.setColor(Color.GRAY);
-            leaderboardBtn.setColor(Color.GRAY);
+            playBtn.setColor(Color.LIGHT_GRAY);
+            settingsBtn.setColor(Color.LIGHT_GRAY);
+            leaderboardBtn.setColor(Color.LIGHT_GRAY);
             quitBtn.setColor(Color.LIGHT_GRAY);
         }
 
@@ -97,7 +97,7 @@ public class MenuScreen extends ScreenAdapter {
 
         table.defaults().pad(15).width(200).height(50);
         table.add(playBtn).row();
-        table.add(settingsBtn).row();
+        table.add(settingsBtn).row(); //.row koristimo za sledekji button da e u nov red
         table.add(leaderboardBtn).row();
         table.add(quitBtn);
     }

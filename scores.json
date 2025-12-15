@@ -1,0 +1,82 @@
+[
+{
+	"class": "si.um.feri.lefterovaboardgame.GameManager$GameScore",
+	"playerName": "Player",
+	"score": 1675,
+	"pawnColor": "Blue",
+	"date": "11.12.2025",
+	"moves": 23,
+	"snakesEncountered": 2,
+	"laddersEncountered": 3
+},
+{
+	"class": "si.um.feri.lefterovaboardgame.GameManager$GameScore",
+	"playerName": "niki",
+	"score": 1600,
+	"pawnColor": "Red",
+	"date": "11.12.2025",
+	"moves": 29,
+	"snakesEncountered": 2,
+	"laddersEncountered": 2
+},
+{
+	"class": "si.um.feri.lefterovaboardgame.GameManager$GameScore",
+	"playerName": "Dragon Slayer",
+	"score": 1250,
+	"pawnColor": "Red",
+	"date": "11.12.2025",
+	"moves": 15,
+	"snakesEncountered": 2,
+	"laddersEncountered": 3
+},
+{
+	"class": "si.um.feri.lefterovaboardgame.GameManager$GameScore",
+	"playerName": "Snake Charmer",
+	"score": 980,
+	"pawnColor": "Blue",
+	"date": "11.12.2025",
+	"moves": 20,
+	"snakesEncountered": 1,
+	"laddersEncountered": 4
+},
+{
+	"class": "si.um.feri.lefterovaboardgame.GameManager$GameScore",
+	"playerName": "Ladder Master",
+	"score": 875,
+	"pawnColor": "Green",
+	"date": "11.12.2025",
+	"moves": 25,
+	"snakesEncountered": 3,
+	"laddersEncountered": 5
+},
+{
+	"class": "si.um.feri.lefterovaboardgame.GameManager$GameScore",
+	"playerName": "Board Walker",
+	"score": 720,
+	"pawnColor": "Yellow",
+	"date": "11.12.2025",
+	"moves": 30,
+	"snakesEncountered": 4,
+	"laddersEncountered": 2
+},
+{
+	"class": "si.um.feri.lefterovaboardgame.GameManager$GameScore",
+	"playerName": "Dice Roller",
+	"score": 650,
+	"pawnColor": "Red",
+	"date": "11.12.2025",
+	"moves": 35,
+	"snakesEncountered": 2,
+	"laddersEncountered": 3
+},
+{
+	"class": "si.um.feri.lefterovaboardgame.GameManager$GameScore",
+	"playerName": "Pawn Mover",
+	"score": 580,
+	"pawnColor": "Blue",
+	"date": "11.12.2025",
+	"moves": 40,
+	"snakesEncountered": 5,
+	"laddersEncountered": 1
+}
+]

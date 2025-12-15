@@ -21,6 +21,7 @@ import si.um.feri.lefterovaboardgame.Assets;
 import si.um.feri.lefterovaboardgame.LefterovaBoardGame;
 import si.um.feri.lefterovaboardgame.RegionNames;
 import si.um.feri.lefterovaboardgame.ThemeManager;
+import si.um.feri.lefterovaboardgame.GameManager;
 
 
 import java.util.HashMap;
@@ -73,12 +74,20 @@ public class GameScreen extends ScreenAdapter {
 
     private float gameSpeedMultiplier = 1.0f; // 1.0 = normal, 2.0 = slow, 0.5 = fast
     private String currentTheme = "Light";
-    private Preferences preferences;
     private int frameCount = 0;
 
+
+    // za u leaderboard za top5 igraci
+    private int totalMoves = 0;
+    private int snakesEncountered = 0;
+    private int laddersEncountered = 0;
+    private GameManager gameManager;
+
+
     private void loadSettings() {
-        currentTheme = preferences.getString("theme", "Light");
-        String gameSpeed = preferences.getString("game_speed", "Normal");
+        // koristimo GameManager namesto direktno Preferences
+        currentTheme = gameManager.getTheme();
+        String gameSpeed = gameManager.getGameSpeed();
 
         switch (gameSpeed) {
             case "Slow":
@@ -107,8 +116,8 @@ public class GameScreen extends ScreenAdapter {
         this.assets = assets;
         this.playerName = playerName;
         this.selectedPawnIndex = selectedPawnIndex;
+        this.gameManager = GameManager.getInstance();
 
-       preferences = Gdx.app.getPreferences("lefterova_board_game_settings");
         loadSettings();
 
         switch (selectedPawnIndex) {
@@ -124,7 +133,7 @@ public class GameScreen extends ScreenAdapter {
     public void show() {
         stage = new Stage(new StretchViewport(800, 480), game.getBatch());
         Gdx.input.setInputProcessor(stage);
-
+/*
         try {
             introBackground = new Texture(Gdx.files.internal("images/intro.jpg"));
             Image bg = new Image(introBackground);
@@ -132,7 +141,7 @@ public class GameScreen extends ScreenAdapter {
             stage.addActor(bg);
         } catch (Exception e) {
             Gdx.app.error("GameScreen", "Could not load intro.jpg");
-        }
+        }*/
 
         try {
             ThemeManager themeManager = ThemeManager.getInstance();
@@ -143,13 +152,13 @@ public class GameScreen extends ScreenAdapter {
             Image bg = new Image(introBackground);
             bg.setFillParent(true);
 
-            /*
+
             // tint u zavisnost od theme
             if (themeManager.getCurrentTheme().equals("Dark")) {
                 bg.setColor(0.8f, 0.8f, 0.9f, 0.9f); //osvetli ga dark theme malko
             } else {
                 bg.setColor(1, 1, 1, 0.8f); //dodaj transparency za light theme
-            }*/
+            }
 
             stage.addActor(bg);
         } catch (Exception e) {
@@ -215,8 +224,8 @@ public class GameScreen extends ScreenAdapter {
                 @Override
                 public void drag(InputEvent event, float x, float y, int pointer) {
                     if (canMovePawn && !gameWon) {
-                        // Get the touch position in stage coordinates
-                        float newX = event.getStageX() - playerPawn.getWidth() / 2;
+                        //getStageX pridobivamo poziciju na kursor kude ga premestue pawn
+                        float newX = event.getStageX() - playerPawn.getWidth() / 2; //delimo ss 2 za centar na pawn da ga prati kursor
                         float newY = event.getStageY() - playerPawn.getHeight() / 2;
                         playerPawn.setPosition(newX, newY);
                     }
@@ -237,7 +246,7 @@ public class GameScreen extends ScreenAdapter {
                         Gdx.app.log("GameScreen", "Dropped position: " + droppedPosition + ", need: " + (playerPosition + diceResult));
 
                         if (droppedPosition > 0 && droppedPosition <= 100) {
-                            // proveri dali potez e valikdan
+                            // proveri dali potez e validan
                             if (droppedPosition == playerPosition + diceResult) {
                                 moveToPosition(droppedPosition);
                                 canMovePawn = false;
@@ -320,7 +329,7 @@ public class GameScreen extends ScreenAdapter {
                 game.setScreen(new MenuScreen(game, assets));
             }
         });
-        rightPanel.add(backButton).width(180).height(50).padTop(40).expandY().bottom();
+        rightPanel.add(backButton).width(180).height(50).padBottom(60).expandY().bottom();
     }
 
     private void initializePositionMap() {
@@ -395,11 +404,11 @@ public class GameScreen extends ScreenAdapter {
 
         diceImage.addAction(Actions.sequence(
             Actions.repeat(8, Actions.sequence(
-                Actions.run(() -> showDiceFace(random.nextInt(6) + 1)),
+                Actions.run(() -> showDiceFace(random.nextInt(6) + 1)), //pokazue random kocke od 1-6
                 Actions.delay(delayDuration)
             )),
             Actions.run(() -> {
-                diceResult = random.nextInt(6) + 1;
+                diceResult = random.nextInt(6) + 1; //bira finalan rezultat za dice sto ke se prikaze
                 showDiceFace(diceResult);
 
                 if (playerPosition + diceResult > 100) {
@@ -434,12 +443,14 @@ public class GameScreen extends ScreenAdapter {
 
     private void moveToPosition(int newPosition) {
         playerPosition = newPosition;
+        totalMoves++; // Count this move
 
         //proveri gi zmie
         for (int i = 0; i < snakeHeads.length; i++) {
             if (playerPosition == snakeHeads[i]) {
                 playerPosition = snakeTails[i];
                 instructionsLabel.setText("Snake! Down to " + playerPosition);
+                snakesEncountered++;
                 if (assets.getSnakeSound() != null) {
                     assets.getSnakeSound().play();
                 }
@@ -452,6 +463,7 @@ public class GameScreen extends ScreenAdapter {
             if (playerPosition == ladderBottoms[i]) {
                 playerPosition = ladderTops[i];
                 instructionsLabel.setText("Ladder! Up to " + playerPosition);
+                laddersEncountered++;
                 if (assets.getLadderSound() != null) {
                     assets.getLadderSound().play();
                 }
@@ -464,8 +476,15 @@ public class GameScreen extends ScreenAdapter {
 
         if (playerPosition == 100) {
             gameWon = true;
-            instructionsLabel.setText("YOU WIN!");
+            instructionsLabel.setText("CONGRATULATIONS! YOU WON!");
             positionLabel.setText("Position: 100 - WINNER!");
+
+            // Sacuvaj gu pobedu u GameManager
+            String[] pawnNames = {"Red", "Blue", "Green", "Yellow"};
+            String pawnColor = pawnNames[selectedPawnIndex];
+            gameManager.saveWin(playerName, pawnColor, totalMoves,
+                snakesEncountered, laddersEncountered);
+
             if (assets.getWinSound() != null) {
                 assets.getWinSound().play();
             }
