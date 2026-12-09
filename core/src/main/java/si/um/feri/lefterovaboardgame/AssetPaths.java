@@ -9,8 +9,7 @@ public class AssetPaths {
     public static final String GAME_FONT = "fonts/game.fnt";
 
     // Music
-    public static final String BACKGROUND_MUSIC = "music/background.wav";
-
+    public static final String BACKGROUND_MUSIC = "music/background_music.wav";
     // Sounds
     public static final String DICE_ROLL_SOUND = "sounds/dice_roll.wav";
     public static final String MOVE_SOUND = "sounds/pawn_move.wav";

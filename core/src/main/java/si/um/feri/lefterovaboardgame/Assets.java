@@ -32,6 +32,7 @@ public class Assets implements Disposable {
             Gdx.app.log("Assets", "Atlas regions: " + gameAtlas.getRegions().size);
 
             loadOptionalAssets();
+            assetManager.finishLoading();
 
             assetsLoaded = true;
 

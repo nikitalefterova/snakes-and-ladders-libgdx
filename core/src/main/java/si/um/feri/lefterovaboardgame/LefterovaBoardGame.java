@@ -32,13 +32,13 @@ public class LefterovaBoardGame extends Game {
         TextureAtlas atlas = assets.getGameAtlas();
         Gdx.app.log("Assets", "Atlas has " + atlas.getRegions().size + " regions");
 
-/*
+
         // Start background music
         assets.getBackgroundMusic().setLooping(true);
         assets.getBackgroundMusic().setVolume(0.5f);
         assets.getBackgroundMusic().play();
 
- */
+
         setScreen(new IntroScreen(this, assets));
     }
 

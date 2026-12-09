@@ -1,66 +1,86 @@
-# 🐍 Snakes and Ladders – Namizna Igra
-### LibGDX projekt (Desktop + Android)
+# 🐍🪜 Snakes and Ladders
+
+### The classic board game, rebuilt for desktop and Android with libGDX 🎲
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![libGDX](https://img.shields.io/badge/libGDX-E74C3C?style=for-the-badge)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+
+A digital version of the classic **Snakes and Ladders** board game, built in **Java** with **libGDX** for desktop and Android.
 
 ---
 
-## Opis igre
-**Snakes and Ladders** je klasična namizna igra, v kateri se igralci premikajo po oštevilčeni mreži od začetnega do končnega polja.  
-Premikanje določa met kocke, posebna polja pa igralca premaknejo naprej (**lestev(ladder)**) ali nazaj (**kača(snake)**).  
-Cilj igre je prvi doseči zadnje polje na plošči.
+## 🎬 Demo
+
+VIDEO_HERE
 
 ---
 
-## Dinamika igre (Game Dynamics)
-Dinamika opisuje, kaj igralec doživlja med igro.
+## 🎮 About the game
 
-- Igralci se izmenjujejo v potezah.
-- Ob vsakem kliku/pritisku na gumb se izvede met kocke.
-- Igralec se premakne za naključno število polj (1–6).
-- Če igralec pristane na začetku **lestve**, se povzpne na višje polje.
-- Če pristane na glavi **kače**, pade na nižje polje.
-- Igra se nadaljuje, dokler en igralec ne doseže zadnjega polja.
+Roll the dice 🎲 and move your pawn across a 10×10 board numbered 1–100.
 
-Dinamika temelji na pričakovanju, sreči ter hitrem premikanju po plošči, kar ustvarja občutek napetosti in hkrati preprosto zabavno izkušnjo.
+- 🪜 Land at the bottom of a **ladder** to climb up
+- 🐍 Land on a **snake's head** and slide back down
+- 🏁 Reach square **100** to win!
 
 ---
 
-## Mehanika igre (Game Mechanics)
-Mehanika opisuje pravila in logiko delovanja igre.
+## ✨ Features
 
-- **Met kocke**: naključna generacija števila med 1 in 6.
-- **Premikanje**: položaj igralca se poveča za rezultat meta.
-- **Posebna polja**:
-    - *Lestve*: seznam parov (start → end) določi dvig.
-    - *Kače*: seznam parov (start → end) določi padec.
-- **Rob plošče**:  
-  Če bi igralec presegel zadnje polje, ostane na istem mestu.
-- **Zmaga**:  
-  Prvi igralec, ki doseže končno polje, zmaga.
-
----
-
-## Elementi igre (Game Elements)
-To so gradniki, iz katerih je sestavljena igra:
-
-- **Plošča** – mreža (10×10), oštevilčena od 1 do 100
-- **Figura igralca** – vizualni token, ki označuje položaj igralca
-- **Kocka** – UI gumb ali grafika, ki sproži naključni met
-- **Kače in lestve** – par koordinat, ki določajo posebna polja
-- **UI elementi** – gumbi, izpis poteze, prikaz zmagovalca
-- **Zvoki** (opcijsko) – zvok meta in premikanja
-- **Animacije** (opcijsko) – animirano premikanje figure po plošči
+- 🎬 **Animated intro screen** and main menu
+- 👤 **Player setup**: enter your name and pick a pawn colour (red, blue, green or yellow)
+- 🎲 **Animated dice rolls** and drag-and-drop pawn movement
+- 🏆 **Leaderboard** with scores saved in a JSON file, ranked by score
+- 📊 **Game statistics**: moves, snakes and ladders hit, with bonus points for fewer moves
+- 🌗 **Light and dark theme**
+- ⏩ **Adjustable dice speed** (slow, normal, fast)
+- 💾 **Settings saved** between sessions
+- 🎵 **Background music** and sound effects
 
 ---
 
-## Struktura projekta (LibGDX)
-Projekt uporablja naslednje LibGDX module:
+## 🛠️ Technologies
 
-- **Desktop aplikacija**
-- **Android aplikacija**
-- **Scene2D UI**
-- **Ashley ECS**
-- **FreeType**
-- **Tools**
+| Area | Used |
+|---|---|
+| 💻 Language | Java |
+| 🎮 Framework | libGDX (desktop + Android) |
+| 🎨 UI | Scene2D with a custom skin, Hiero bitmap font |
+| 🖼️ Assets | TextureAtlas (TexturePacker), AssetManager |
+| 💾 Storage | libGDX Preferences, JSON |
 
 ---
 
+## 📁 Project structure
+
+| Folder | Contents |
+|---|---|
+| `core` | Game logic and all screens |
+| `lwjgl3` | Desktop launcher |
+| `android` | Android launcher |
+| `assets` | Images, sounds, music, fonts and UI skin |
+
+---
+
+## 🚀 How to run
+
+**Desktop:**
+
+```
+gradlew lwjgl3:run
+```
+
+**Android** (with a connected phone or emulator):
+
+```
+gradlew android:installDebug
+```
+
+> ☕ Requires **JDK 17**.
+
+---
+
+## 👩‍💻 Author
+
+**Nikita Lefterova**
